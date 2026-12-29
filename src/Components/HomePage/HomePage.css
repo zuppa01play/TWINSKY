@@ -102,32 +102,10 @@
   text-shadow: 0 0 10px #080d1f, 0 1px 3px #080d1f;
 }
 
-.twin_home_pg_fx_strike {
-  position: absolute;
-  left: -170px;
-  top: -200px;
-  width: 400px;
-  height: 661px;
-}
-
-.twin_home_pg_fx_hammer {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.twin_home_pg_fx_hammer text {
-  fill: #ffffff;
-  font-size: 70px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
 .twin_home_pg_fx_flash,
 .twin_home_pg_fx_wave {
   position: absolute;
-  left: -1100px;
+  left: -770px; /* centred on the hammer's strike, right of the drone */
   top: -1100px;
   width: 2200px;
   height: 2200px;
@@ -140,6 +118,19 @@
 
 .twin_home_pg_fx_wave {
   background: radial-gradient(closest-side, transparent 78%, rgba(122, 156, 255, 0.3) 88%, rgba(255, 238, 214, 0.95) 95%, transparent 97%);
+}
+
+.twin_home_pg_fx_badge b {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.4vw, 62px);
+  height: clamp(44px, 4.4vw, 62px);
+  font-size: clamp(14px, 1.35vw, 19px);
+  letter-spacing: -0.02em;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, #ff8d82, #d43a3f 42%, #7d1526);
+  box-shadow: 0 0 34px rgba(232, 64, 64, 0.6), inset 0 -7px 14px rgba(60, 4, 18, 0.55);
 }
 
 /* ---------- Growth ---------- */
@@ -191,7 +182,7 @@
 }
 
 .twin_home_pg_fx_sky {
-  background: linear-gradient(#080d1f 0%, #101a3a 34%, #1c2a58 55%, #101834 72%, #080d1f 100%);
+  background: linear-gradient(#0b1229 0%, #131b38 36%, #1b2750 57%, #121a35 74%, #080d1f 100%);
 }
 
 .twin_home_pg_fx_dawn {
@@ -308,8 +299,6 @@
   background: radial-gradient(closest-side, rgba(4, 7, 20, 0.85), rgba(4, 7, 20, 0.45) 45%, transparent 82%);
 }
 
-/* ---------- Drone ---------- */
-
 .twin_home_pg_fx_rig {
   position: absolute;
   left: var(--cx);
@@ -317,219 +306,6 @@
   width: 0;
   height: 0;
   transform: scale(var(--fit));
-}
-
-.twin_home_pg_fx_look,
-.twin_home_pg_fx_yaw,
-.twin_home_pg_fx_pitch,
-.twin_home_pg_fx_bob {
-  position: absolute;
-  left: -500px;
-  top: -270px;
-  width: 1000px;
-  height: 541px;
-}
-
-.twin_home_pg_fx_look {
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-}
-
-.twin_home_pg_fx_approach {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.twin_home_pg_fx_yaw {
-}
-
-.twin_home_pg_fx_pitch,
-.twin_home_pg_fx_bob {
-  left: 0;
-  top: 0;
-}
-
-.twin_home_pg_fx_pitch {
-}
-
-.twin_home_pg_fx_bob {
-  animation: twin_home_pg_fx_bob 4.8s ease-in-out infinite;
-}
-
-.twin_home_pg_fx_drone,
-.twin_home_pg_fx_drone img,
-.twin_home_pg_fx_light {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block;
-  width: 1000px;
-  max-width: none;
-  height: 541px;
-}
-
-.twin_home_pg_fx_halo {
-  position: absolute;
-  left: -640px;
-  top: -520px;
-  width: 1280px;
-  height: 900px;
-  background: radial-gradient(closest-side, rgba(255, 170, 92, 0.5), rgba(238, 130, 52, 0.18) 48%, transparent);
-}
-
-/* Studio light in the photo becomes night light: shade, warm rim, blue bounce. */
-.twin_home_pg_fx_light {
-  -webkit-mask: var(--body) 0 0 / 100% 100% no-repeat;
-  mask: var(--body) 0 0 / 100% 100% no-repeat;
-}
-
-.twin_home_pg_fx_night {
-  background: linear-gradient(rgba(14, 20, 48, 0.12) 24%, rgba(12, 18, 46, 0.5) 52%, rgba(8, 13, 34, 0.42));
-}
-
-.twin_home_pg_fx_warm {
-  background:
-    radial-gradient(48% 34% at 52% 18%, rgba(255, 150, 62, 0.4), transparent),
-    linear-gradient(100deg, transparent 56%, rgba(255, 140, 56, 0.22) 100%);
-}
-
-.twin_home_pg_fx_holo {
-  background: linear-gradient(to top, rgba(82, 124, 255, 0.2) 14%, rgba(82, 124, 255, 0.1) 42%, transparent 60%);
-  opacity: 0.8;
-}
-
-.twin_home_pg_fx_mounts i {
-  position: absolute;
-  width: 110px;
-  height: 110px;
-  margin: -55px 0 0 -55px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 158, 74, 0.8), rgba(255, 110, 48, 0.24) 45%, transparent);
-  animation: twin_home_pg_fx_mount 3s ease-in-out infinite;
-}
-
-.twin_home_pg_fx_mounts i:nth-child(1) { left: 35.6%; top: 24.6%; scale: 0.7; }
-.twin_home_pg_fx_mounts i:nth-child(2) { left: 71.6%; top: 29.4%; scale: 0.7; }
-.twin_home_pg_fx_mounts i:nth-child(3) { left: 20.3%; top: 49.3%; }
-.twin_home_pg_fx_mounts i:nth-child(4) { left: 74.6%; top: 58.6%; }
-
-.twin_home_pg_fx_lens {
-  position: absolute;
-  left: 48.2%;
-  top: 64%;
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(200, 218, 255, 0.95), rgba(96, 136, 255, 0.5) 34%, transparent);
-  animation: twin_home_pg_fx_mount 4s ease-in-out infinite;
-}
-
-.twin_home_pg_fx_rotor {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1000px;
-  height: 1000px;
-  transform-origin: 0 0;
-}
-
-/* Sheet of four frames: red still, black still, red spinning, black spinning. */
-.twin_home_pg_fx_blades {
-  position: absolute;
-  inset: 0;
-  background-size: 400% 100%;
-  background-position: calc(var(--frame) * 100% / 3) 0;
-}
-
-.twin_home_pg_fx_spin {
-  position: absolute;
-  inset: 0;
-}
-
-.twin_home_pg_fx_turning {
-  animation: twin_home_pg_fx_turn 0.4s linear infinite;
-}
-
-/* Light catching the spinning disc. */
-.twin_home_pg_fx_rotor i {
-  position: absolute;
-  inset: 4.5%;
-  border-radius: 50%;
-  background: conic-gradient(from 20deg, rgba(150, 176, 255, 0.2), transparent 14%, transparent 34%, rgba(255, 176, 106, 0.26) 48%, transparent 62%, transparent 84%, rgba(150, 176, 255, 0.2));
-  -webkit-mask: radial-gradient(closest-side, #000 70%, transparent);
-  mask: radial-gradient(closest-side, #000 70%, transparent);
-}
-
-/* ---------- Particles and HUD ---------- */
-
-.twin_home_pg_fx_particles {
-  position: absolute;
-  left: -620px;
-  top: -330px;
-  width: 1240px;
-  height: 760px;
-  opacity: 0.8;
-}
-
-.twin_home_pg_fx_particles i {
-  position: absolute;
-  border-radius: 50%;
-  background: #b9caff;
-  box-shadow: 0 0 12px 3px rgba(98, 138, 255, 0.7);
-  animation: twin_home_pg_fx_particle 6s linear infinite;
-}
-
-.twin_home_pg_fx_particles .twin_home_pg_fx_orange {
-  background: #ffd0a0;
-  box-shadow: 0 0 12px 3px rgba(238, 155, 74, 0.75);
-}
-
-.twin_home_pg_fx_lock {
-  position: absolute;
-  left: -640px;
-  top: -400px;
-  width: 1280px;
-  height: 794px;
-  fill: none;
-  stroke: #a9beff;
-  stroke-width: 2.5;
-  opacity: 0.7;
-}
-
-.twin_home_pg_fx_ladder {
-  position: absolute;
-  right: clamp(16px, 3.4vw, 56px);
-  top: 24%;
-  width: 26px;
-  height: 34%;
-  max-height: 320px;
-  overflow: hidden;
-  opacity: 0.7;
-  -webkit-mask: linear-gradient(transparent, #000 25% 75%, transparent);
-  mask: linear-gradient(transparent, #000 25% 75%, transparent);
-}
-
-.twin_home_pg_fx_ladder svg {
-  display: block;
-  width: 40px;
-  height: 480px;
-  margin-left: -14px;
-  stroke: #a9beff;
-  stroke-width: 1.5;
-  animation: twin_home_pg_fx_ladder 4s linear infinite;
-}
-
-.twin_home_pg_fx_ladder i {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 2px;
-  background: #F9A23E;
 }
 
 /* ---------- Clouds passing the camera ---------- */
@@ -557,29 +333,10 @@
   width: 100%;
   height: auto;
 }
-
-/* ---------- Short endless loops (the story itself runs in GSAP) ---------- */
-
-@keyframes twin_home_pg_fx_bob {
-  0%, 100% { transform: translateY(-9px); }
-  50% { transform: translateY(9px); }
-}
-@keyframes twin_home_pg_fx_mount {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.8; }
-}
 @keyframes twin_home_pg_fx_pulse {
   0% { opacity: 0; transform: scale(0.35); }
   25% { opacity: 0.7; }
   100% { opacity: 0; transform: scale(1.18); }
-}
-@keyframes twin_home_pg_fx_particle {
-  0% { opacity: 0; transform: translate(0, 60px) scale(0.6); }
-  30%, 65% { opacity: 1; }
-  100% { opacity: 0; transform: translate(46px, -130px) scale(1.1); }
-}
-@keyframes twin_home_pg_fx_ladder {
-  to { transform: translateY(-80px); }
 }
 @keyframes twin_home_pg_fx_drift {
   to { transform: translateX(-50%); }
@@ -611,17 +368,17 @@
   .twin_home_pg_fx_drift { width: 800%; }
   .twin_home_pg_fx_far { top: 14%; }
   .twin_home_pg_fx_near { top: 24%; }
-  .twin_home_pg_fx_ladder { display: none; }
   .twin_home_pg_fx_vignette { background: linear-gradient(rgba(8, 13, 31, 0.55), transparent 18%, transparent 46%, rgba(8, 13, 31, 0.9) 66%, #080d1f 92%); }
+
 }
 @media (max-width: 360px) {
   .twin_home_pg_btn { width: 100%; }
+
 }
 
 /* ---------- Reduced motion: one composed still ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .twin_home_pg_fx_scene * { animation: none !important; }
-  .twin_home_pg_fx_spin { display: none; }
-  .twin_home_pg_fx_still { opacity: 1 !important; }
+
 }
