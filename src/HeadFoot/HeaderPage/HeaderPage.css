@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&display=swap');
+
+/* Mobile first */
+.twin_head_pg_header {
+  /* Logo size: width of the visible logo. Change this one number per screen size. */
+  --twin_logo_width: 84px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+  /* Entry animation: slides down from the top after 2 seconds */
+  animation: twin_head_pg_slide_down 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2s backwards;
+}
+
+.twin_head_pg_header *,
+.twin_head_pg_header *::before,
+.twin_head_pg_header *::after {
+  box-sizing: border-box;
+}
+
+/* Bar */
+.twin_head_pg_container {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1280px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+}
+
+.twin_head_pg_scrolled .twin_head_pg_container {
+  background: rgba(255, 255, 255, 0.048);
+}
+
+/* Orange water flow */
+.twin_head_pg_container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 90% at 20% 0%, rgba(251, 146, 60, 0.32), transparent 70%),
+    radial-gradient(ellipse 35% 100% at 75% 100%, rgba(249, 115, 22, 0.26), transparent 70%);
+  background-size: 200% 200%;
+  animation: twin_head_pg_flow 9s ease-in-out infinite alternate;
+}
+
+@keyframes twin_head_pg_flow {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+/* Logo: the white card fits the artwork, with 10px / 5px of space around it */
+.twin_head_pg_logo {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--twin_logo_width) + 20px);
+  height: calc(var(--twin_logo_width) * 0.5 + 10px);
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: rgb(252, 252, 252);
+}
+
+/* ZuppaLogo.png has a wide empty border around the artwork. The image is drawn
+   about 3 times larger than the logo, and the card above crops that border. */
+.twin_head_pg_logo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: calc(var(--twin_logo_width) * 2.98);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 100 / 54;
+  object-fit: contain;
+  transform: translate(-49.8%, -48.4%);
+}
+
+/* Mobile menu */
+.twin_head_pg_nav {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  background: #fff7ed;
+  box-shadow: 0 16px 36px rgba(67, 20, 7, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.twin_head_pg_nav.twin_head_pg_nav_active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.twin_head_pg_nav a {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border-radius: 999px;
+  color: #431407;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.twin_head_pg_nav a:hover {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+/* Buttons */
+.twin_head_pg_actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.twin_head_pg_register_btn,
+.twin_head_pg_nav a.twin_head_pg_mobile_register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c2410c, #ea580c);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.twin_head_pg_register_btn {
+  display: none;
+}
+
+.twin_head_pg_register_btn:hover,
+.twin_head_pg_nav a.twin_head_pg_mobile_register:hover {
+  transform: translateY(-2px);
+}
+
+.twin_head_pg_menu_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #fdba74;
+  border-radius: 50%;
+  background: #fff7ed;
+  color: #c2410c;
+  cursor: pointer;
+}
+
+.twin_head_pg_header a:focus-visible,
+.twin_head_pg_menu_btn:focus-visible {
+  outline: 2px solid #c2410c;
+  outline-offset: 2px;
+}
+
+/* Small phones, up to 360px */
+@media (max-width: 360px) {
+  .twin_head_pg_header { --twin_logo_width: 76px; padding: 8px; }
+  .twin_head_pg_container { min-height: 56px; padding: 6px 8px 6px 12px; }
+  .twin_head_pg_menu_btn { width: 40px; height: 40px; }
+}
+
+/* Large phones and tablets */
+@media (min-width: 600px) {
+  .twin_head_pg_header { --twin_logo_width: 96px; }
+  .twin_head_pg_register_btn { display: inline-flex; }
+  .twin_head_pg_nav a.twin_head_pg_mobile_register { display: none; }
+  /* The menu only holds Register Now, which is already in the bar here.
+     If you add page links to the nav, delete this line. */
+  .twin_head_pg_menu_btn { display: none; }
+}
+
+/* Laptops */
+@media (min-width: 1024px) {
+  .twin_head_pg_header { --twin_logo_width: 108px; padding: 14px 24px; }
+  .twin_head_pg_container { min-height: 72px; padding: 8px 12px 8px 24px; }
+  .twin_head_pg_nav {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .twin_head_pg_nav a { padding: 10px 12px; font-size: 14px; }
+  .twin_head_pg_menu_btn { display: none; }
+}
+
+/* Desktops */
+@media (min-width: 1280px) {
+  .twin_head_pg_header { --twin_logo_width: 116px; }
+  .twin_head_pg_nav { gap: 8px; }
+  .twin_head_pg_nav a { font-size: 15px; }
+}
+
+/* Full HD and larger */
+@media (min-width: 1920px) {
+  .twin_head_pg_header { --twin_logo_width: 128px; }
+}
+
+@keyframes twin_head_pg_slide_down {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-110%);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twin_head_pg_header,
+  .twin_head_pg_container::before { animation: none; }
+  .twin_head_pg_header * { transition: none; }
+}
