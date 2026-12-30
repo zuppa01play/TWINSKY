@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap");
+
+.grow_pg_section {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 56px 0;
+  background: linear-gradient(160deg, #fc8857af 0%, #be733d 50%, #683b01 100%);
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+}
+
+/* ---------- Neon background effects ---------- */
+.grow_pg_floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 55%;
+  background-image:
+    linear-gradient(rgba(255, 236, 150, 0.45) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 236, 150, 0.45) 2px, transparent 2px);
+  background-size: 60px 60px;
+  transform: perspective(380px) rotateX(58deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+  animation: grow_pg_grid 2s linear infinite;
+  pointer-events: none;
+}
+
+.grow_pg_glow {
+  position: absolute;
+  top: -200px;
+  right: -150px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(255, 240, 120, 0.75), transparent 68%);
+  animation: grow_pg_pulse 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes grow_pg_grid {
+  to { background-position: 0 60px; }
+}
+
+@keyframes grow_pg_pulse {
+  to { transform: translate(-120px, 80px) scale(1.25); opacity: 0.6; }
+}
+
+/* ---------- Content ---------- */
+.grow_pg_container {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.grow_pg_header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 36px;
+  color: #141b36;
+}
+
+.grow_pg_arrow {
+  display: none;
+  flex-shrink: 0;
+  width: 90px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px #fff3a0);
+}
+
+.grow_pg_heading {
+  margin: 0 0 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(26px, 3.6vw, 42px);
+  line-height: 1.2;
+}
+
+.grow_pg_sub {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Mobile: simple stacked cards */
+.grow_pg_cards {
+  display: grid;
+  gap: 16px;
+}
+
+.grow_pg_card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 26px;
+  border: 2px solid #ffd24a;
+  border-radius: 16px;
+  background: #141b36;
+  box-shadow: 0 0 18px rgba(255, 226, 90, 0.8), inset 0 0 18px rgba(255, 140, 0, 0.3);
+}
+
+.grow_pg_icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ff6a00;
+  box-shadow: 0 0 20px #ff8a00;
+}
+
+.grow_pg_icon svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grow_pg_title {
+  margin: 0 0 6px;
+  font-family: "Poppins", sans-serif;
+  font-size: 23px;
+}
+
+.grow_pg_text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Desktop: step layout */
+@media (min-width: 1024px) {
+  .grow_pg_section {
+    min-height: 100vh;
+    padding: 90px 0 40px;
+  }
+
+  .grow_pg_arrow { display: block; }
+
+  .grow_pg_cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: end;
+    border-bottom: 4px solid #141b36;
+    perspective: 1000px;
+  }
+
+  .grow_pg_card {
+    justify-content: space-between;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    transform-origin: bottom;
+  }
+
+  .grow_pg_card_1 { height: clamp(240px, 36vh, 300px); }
+  .grow_pg_card_2 { height: clamp(280px, 44vh, 360px); }
+  .grow_pg_card_3 { height: clamp(320px, 52vh, 430px); }
+}
+
+/* 360px Android */
+@media (max-width: 360px) {
+  .grow_pg_container { padding: 0 14px; }
+  .grow_pg_card { padding: 20px; }
+  .grow_pg_text { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow_pg_floor,
+  .grow_pg_glow { animation: none; }
+}

@@ -3,8 +3,9 @@ import {Routes, Route } from "react-router-dom";
 
 import HeaderPage from "./HeadFoot/HeaderPage/HeaderPage";
 import HomePage from "./Components/HomePage/HomePage";
-import AboutPage from "./Components/AboutPage/AboutPage";
+
 import BreakChain from "./Components/BreakChain/BreakChain";
+import GrowEarnings from "./Components/GrowEarnings/GrowEarnings";
 
 function App() {
   return (
@@ -14,9 +15,10 @@ function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
+        {/* <Route path="/about" element={<AboutPage />} /> */}
       </Routes>
       <BreakChain/>
+      <GrowEarnings/>
    </div>
    
   );
