@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700&display=swap");
+
+/* Mobile first */
+.register_pg_section {
+  overflow: hidden;
+  padding: 48px 0;
+  background: #f5a04b;
+  color: #151c36;
+  font-family: "Inter", sans-serif;
+}
+
+.register_pg_heading {
+  margin: 0 0 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(30px, 4.4vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.register_pg_text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.register_pg_form {
+  display: grid;
+  gap: 16px;
+}
+
+.register_pg_label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.register_pg_input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 2px solid #151c36;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #151c36;
+  font-size: 16px;
+}
+
+.register_pg_input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(21, 28, 54, 0.3);
+}
+
+.register_pg_button {
+  height: 54px;
+  border: 0;
+  border-radius: 12px;
+  background: #151c36;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.register_pg_button:hover,
+.register_pg_button:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(21, 28, 54, 0.35);
+}
+
+.register_pg_message {
+  min-height: 22px;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .register_pg_section { padding: 88px 0; }
+  .register_pg_text { font-size: 20px; }
+}
+
+/* 360px Android */
+@media (max-width: 360px) {
+  .register_pg_section { padding: 36px 0; }
+  .register_pg_heading { font-size: 26px; }
+  .register_pg_text { font-size: 15px; }
+}

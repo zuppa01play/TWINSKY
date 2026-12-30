@@ -6,6 +6,8 @@ import HomePage from "./Components/HomePage/HomePage";
 
 import BreakChain from "./Components/BreakChain/BreakChain";
 import GrowEarnings from "./Components/GrowEarnings/GrowEarnings";
+import DebugDev from "./Components/DebugDev/DebugDev";
+import Register from "./Components/RegisterPage/Register";
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
       </Routes>
       <BreakChain/>
       <GrowEarnings/>
+      <DebugDev/>
+      <Register/>
    </div>
    
   );
